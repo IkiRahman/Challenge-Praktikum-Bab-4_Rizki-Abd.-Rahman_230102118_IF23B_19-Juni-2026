@@ -12,15 +12,14 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'        => 'required|string|min:3|max:200',
-            'category_id' => 'required|exists:categories,id',
-            'price'       => 'required|numeric|min:0',
-            'stock'       => 'required|integer|min:0',
-            'description' => 'nullable|string|max:5000',
-            'status'      => 'required|in:active,inactive,draft',
-            'image'       => 'nullable|image|mimes:jpeg,png,webp|max:2048',
+        'name'        =>    'required|string|min:3|max:200|unique:products,name',
+         'category_id' => 'required|exists:categories,id',
+         'price'       => 'required|numeric|min:1000',
+         'stock'       => 'required|integer|min:0',
+         'description' => 'nullable|string|max:5000',
+         'status'      => 'required|in:active,inactive,draft',
+         'image'       => 'nullable|image|mimes:jpeg,png,webp|max:2048',
        ];
-
     }
 
     // Pesan error kustom (opsional)
@@ -33,6 +32,8 @@ class StoreProductRequest extends FormRequest
             'price.numeric'    => 'Harga harus berupa angka.',
             'image.image'      => 'File harus berupa gambar.',
             'image.max'        => 'Ukuran gambar maksimal 2MB.',
+            'price.min'        => 'Harga minimum adalah Rp 1.000.',
+            'image.dimensions' => 'Gambar harus minimal 100x100 pixel.',
         ];
     }
 
